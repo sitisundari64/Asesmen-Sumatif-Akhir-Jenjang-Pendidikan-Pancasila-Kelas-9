@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CBT – Asesmen Sumatif Akhir Jenjang | Pendidikan Pancasila Kelas 9</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --merah: #cc0000;
+    --putih: #f8f4ef;
+    --emas: #c8973a;
+    --gelap: #1a1a2e;
+    --abu: #4a4a6a;
+    --hijau: #1b7a4a;
+    --biru: #16537e;
+    --card-bg: #ffffff;
+    --border: #e2d9ce;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--putih);
+    color: var(--gelap);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Watermark */
+  body::before {
+    content: 'SITI SUNDARI';
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-35deg);
+    font-size: 5rem;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    color: rgba(204,0,0,0.06);
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 0;
+    letter-spacing: 0.2em;
+  }
+
+  /* Header */
+  #app-header {
+    background: linear-gradient(135deg, var(--merah) 0%, #8b0000 60%, var(--gelap) 100%);
+    color: white;
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    position: relative;
+    z-index: 10;
+  }
+
+  .garuda-icon {
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+  }
+
+  .header-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .header-text p {
+    font-size: 0.75rem;
+    opacity: 0.85;
+    margin-top: 2px;
+  }
+
+  .header-right {
+    margin-left: auto;
+    text-align: right;
+  }
+
+  #timer-display {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #ffd700;
+  }
+  .timer-label { font-size: 0.65rem; opacity: 0.8; text-transform: uppercase; letter-spacing: 0.1em; }
+
+  /* Progress bar */
+  #progress-bar-wrap {
+    background: #ddd;
+    height: 6px;
+    position: relative;
+    z-index: 9;
+  }
+  #progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--emas), var(--merah));
+    transition: width 0.4s ease;
+  }
+
+  /* Main layout */
+  #main {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 1.5rem 1rem 6rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Start screen */
+  #start-screen {
+    text-align: center;
+    padding: 3rem 1.5rem;
+  }
+  #start-screen .big-logo {
+    width: 120px;
+    margin: 0 auto 1.5rem;
+    display: block;
+    filter: drop-shadow(0 4px 12px rgba(204,0,0,0.3));
+  }
+  #start-screen h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--merah);
+    margin-bottom: 0.4rem;
+  }
+  #start-screen .subtitle {
+    font-size: 0.95rem;
+    color: var(--abu);
+    margin-bottom: 2rem;
+  }
+  .info-box {
+    background: white;
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    text-align: left;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  }
+  .info-box h3 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--abu);
+    margin-bottom: 1rem;
+  }
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+  }
+  .info-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.9rem;
+  }
+  .info-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--merah);
+    flex-shrink: 0;
+  }
+
+  .watermark-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--emas), #e6b450);
+    color: white;
+    padding: 0.35rem 1rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  /* Input fields */
+  .form-group {
+    margin-bottom: 1rem;
+    text-align: left;
+  }
+  .form-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    color: var(--gelap);
+  }
+  .form-group input {
+    width: 100%;
+    padding: 0.7rem 1rem;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus { border-color: var(--merah); }
+
+  /* Buttons */
+  .btn-primary {
+    background: linear-gradient(135deg, var(--merah), #8b0000);
+    color: white;
+    border: none;
+    padding: 0.9rem 2.5rem;
+    border-radius: 50px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    box-shadow: 0 4px 16px rgba(204,0,0,0.35);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(204,0,0,0.45); }
+  .btn-primary:active { transform: translateY(0); }
+
+  /* Question card */
+  .q-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.09);
+    overflow: hidden;
+    margin-bottom: 1rem;
+    border: 1.5px solid var(--border);
+  }
+
+  .q-header {
+    background: linear-gradient(135deg, var(--gelap), #2d2d50);
+    color: white;
+    padding: 0.9rem 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .q-number-badge {
+    background: var(--emas);
+    color: var(--gelap);
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+  .q-type-tag {
+    font-size: 0.7rem;
+    background: rgba(255,255,255,0.15);
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* Stimulus */
+  .stimulus-box {
+    background: linear-gradient(135deg, #f0f4ff, #e8f5e9);
+    border-left: 4px solid var(--biru);
+    padding: 1rem 1.2rem;
+    font-size: 0.88rem;
+    color: #1a3a5c;
+    line-height: 1.6;
+    font-style: italic;
+  }
+
+  /* SVG Stimulus images */
+  .stimulus-image {
+    width: 100%;
+    max-height: 180px;
+    object-fit: contain;
+    display: block;
+  }
+
+  .q-body { padding: 1.2rem; }
+
+  .q-text {
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.6;
+    margin-bottom: 1.2rem;
+    color: var(--gelap);
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+  }
+
+  .option-btn {
+    background: #f7f5f0;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 0.75rem 0.8rem;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.85rem;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s;
+    line-height: 1.4;
+    color: var(--gelap);
+  }
+  .option-btn:hover { background: #fff3f3; border-color: var(--merah); color: var(--merah); }
+  .option-btn.selected { background: var(--merah); border-color: var(--merah); color: white; font-weight: 600; }
+  .option-btn.correct { background: var(--hijau); border-color: var(--hijau); color: white; font-weight: 600; }
+  .option-btn.wrong { background: #cc0000; border-color: #cc0000; color: white; }
+  .option-btn.show-correct { background: #d4edda; border-color: var(--hijau); color: var(--hijau); font-weight: 600; }
+
+  .option-label {
+    display: inline-block;
+    background: var(--gelap);
+    color: white;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 22px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-right: 0.4rem;
+    flex-shrink: 0;
+  }
+  .option-btn.selected .option-label { background: rgba(255,255,255,0.3); }
+  .option-btn.correct .option-label,
+  .option-btn.wrong .option-label { background: rgba(255,255,255,0.3); }
+
+  /* Nav bar */
+  #nav-bar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: white;
+    border-top: 1.5px solid var(--border);
+    padding: 0.8rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    z-index: 50;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+  }
+
+  .btn-nav {
+    padding: 0.65rem 1.2rem;
+    border-radius: 12px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  .btn-prev { background: #f0f0f0; color: var(--abu); border-color: #ddd; }
+  .btn-prev:hover { background: #e0e0e0; }
+  .btn-next { background: var(--biru); color: white; }
+  .btn-next:hover { background: #0e3d5e; }
+  .btn-submit { background: linear-gradient(135deg, var(--hijau), #145a35); color: white; }
+  .btn-submit:hover { opacity: 0.9; }
+
+  .q-counter {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--abu);
+    text-align: center;
+  }
+  .q-counter span { color: var(--merah); font-size: 1.1rem; }
+
+  /* Question map */
+  #q-map {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    justify-content: center;
+    margin-bottom: 1rem;
+  }
+  .q-dot {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    border: 2px solid var(--border);
+    background: #f0f0f0;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+    color: var(--abu);
+  }
+  .q-dot.answered { background: var(--biru); color: white; border-color: var(--biru); }
+  .q-dot.current { background: var(--merah); color: white; border-color: var(--merah); transform: scale(1.15); }
+
+  /* Result screen */
+  #result-screen {
+    text-align: center;
+    padding: 2rem 1rem;
+  }
+  .score-ring {
+    width: 160px; height: 160px;
+    margin: 0 auto 1.5rem;
+    position: relative;
+  }
+  .score-ring svg { transform: rotate(-90deg); }
+  .score-center {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+  .score-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--merah);
+  }
+  .score-label { font-size: 0.75rem; color: var(--abu); }
+
+  .result-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0.8rem;
+    margin: 1.5rem 0;
+  }
+  .result-stat {
+    background: white;
+    border-radius: 14px;
+    padding: 1rem 0.5rem;
+    border: 1.5px solid var(--border);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .result-stat .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+  }
+  .result-stat .lbl { font-size: 0.75rem; color: var(--abu); }
+  .green .num { color: var(--hijau); }
+  .red .num { color: var(--merah); }
+  .blue .num { color: var(--biru); }
+
+  .predikat-box {
+    padding: 1rem 1.5rem;
+    border-radius: 16px;
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    font-family: 'Playfair Display', serif;
+  }
+  .predikat-A { background: #d4edda; color: var(--hijau); border: 2px solid var(--hijau); }
+  .predikat-B { background: #cce5ff; color: var(--biru); border: 2px solid var(--biru); }
+  .predikat-C { background: #fff3cd; color: #856404; border: 2px solid #ffc107; }
+  .predikat-D { background: #f8d7da; color: var(--merah); border: 2px solid var(--merah); }
+
+  .review-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--gelap);
+    margin: 1.5rem 0 1rem;
+    text-align: left;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 0.5rem;
+  }
+
+  .review-item {
+    background: white;
+    border-radius: 14px;
+    padding: 1rem;
+    margin-bottom: 0.8rem;
+    border: 1.5px solid var(--border);
+    text-align: left;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .review-item.correct-item { border-left: 4px solid var(--hijau); }
+  .review-item.wrong-item { border-left: 4px solid var(--merah); }
+  .review-q { font-size: 0.85rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--gelap); }
+  .review-ans { font-size: 0.8rem; margin-bottom: 0.2rem; }
+  .review-ans.correct { color: var(--hijau); }
+  .review-ans.wrong { color: var(--merah); }
+
+  .wm-footer {
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 0.8rem;
+    color: var(--emas);
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  /* Animations */
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  .fade-in { animation: fadeIn 0.35s ease forwards; }
+
+  /* Hidden */
+  .hidden { display: none !important; }
+
+  @media (max-width: 480px) {
+    .options-grid { grid-template-columns: 1fr; }
+    .info-grid { grid-template-columns: 1fr; }
+    .result-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div id="app-header">
+  <svg class="garuda-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <!-- Simplified Garuda SVG -->
+    <ellipse cx="50" cy="52" rx="18" ry="22" fill="#ffd700"/>
+    <!-- Wings left -->
+    <path d="M32 48 Q10 30 8 55 Q20 58 32 52Z" fill="#ffd700"/>
+    <path d="M32 52 Q12 50 10 65 Q22 65 32 58Z" fill="#e6b800"/>
+    <path d="M32 58 Q14 62 16 74 Q26 70 32 64Z" fill="#ffd700"/>
+    <!-- Wings right -->
+    <path d="M68 48 Q90 30 92 55 Q80 58 68 52Z" fill="#ffd700"/>
+    <path d="M68 52 Q88 50 90 65 Q78 65 68 58Z" fill="#e6b800"/>
+    <path d="M68 58 Q86 62 84 74 Q74 70 68 64Z" fill="#ffd700"/>
+    <!-- Body -->
+    <ellipse cx="50" cy="54" rx="14" ry="18" fill="#ffd700"/>
+    <!-- Shield -->
+    <path d="M42 46 Q50 42 58 46 L58 70 Q50 76 42 70Z" fill="#cc0000"/>
+    <line x1="50" y1="46" x2="50" y2="76" stroke="#ffd700" stroke-width="1.5"/>
+    <line x1="42" y1="58" x2="58" y2="58" stroke="#ffd700" stroke-width="1.5"/>
+    <rect x="42" y="46" width="8" height="12" fill="#cc0000"/>
+    <rect x="50" y="46" width="8" height="12" fill="#ffffff" opacity="0.6"/>
+    <rect x="42" y="58" width="8" height="12" fill="#cc0000"/>
+    <rect x="50" y="58" width="8" height="12" fill="#cc0000"/>
+    <rect x="44" y="64" width="4" height="3" fill="#ffd700"/>
+    <rect x="52" y="64" width="4" height="3" fill="#ffd700"/>
+    <!-- Head -->
+    <circle cx="50" cy="32" r="10" fill="#ffd700"/>
+    <!-- Beak -->
+    <path d="M50 36 L54 40 L50 42 L46 40Z" fill="#cc8800"/>
+    <!-- Crown -->
+    <path d="M42 26 L44 20 L50 24 L56 20 L58 26Z" fill="#ffd700" stroke="#e6a800" stroke-width="0.5"/>
+    <!-- Tail -->
+    <path d="M44 70 L42 82 M50 72 L50 84 M56 70 L58 82" stroke="#ffd700" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Feet -->
+    <path d="M44 72 Q40 76 38 80 M44 72 Q42 78 40 82 M44 72 Q44 78 44 82" stroke="#cc8800" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M56 72 Q60 76 62 80 M56 72 Q58 78 60 82 M56 72 Q56 78 56 82" stroke="#cc8800" stroke-width="1.5" stroke-linecap="round"/>
+  </svg>
+  <div class="header-text">
+    <h1>Asesmen Sumatif Akhir Jenjang</h1>
+    <p>Pendidikan Pancasila · Kelas 9 SMP</p>
+  </div>
+  <div class="header-right hidden" id="timer-wrap">
+    <div class="timer-label">Sisa Waktu</div>
+    <div id="timer-display">10:00</div>
+  </div>
+</div>
+
+<!-- PROGRESS BAR -->
+<div id="progress-bar-wrap" class="hidden">
+  <div id="progress-bar" style="width:0%"></div>
+</div>
+
+<div id="main">
+
+  <!-- START SCREEN -->
+  <div id="start-screen" class="fade-in">
+    <!-- Big Garuda -->
+    <svg class="big-logo" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="100" cy="110" rx="36" ry="44" fill="#ffd700"/>
+      <path d="M64 96 Q20 60 16 110 Q40 116 64 104Z" fill="#ffd700"/>
+      <path d="M64 104 Q24 100 20 130 Q44 130 64 116Z" fill="#e6b800"/>
+      <path d="M64 116 Q28 124 32 148 Q52 140 64 128Z" fill="#ffd700"/>
+      <path d="M136 96 Q180 60 184 110 Q160 116 136 104Z" fill="#ffd700"/>
+      <path d="M136 104 Q176 100 180 130 Q156 130 136 116Z" fill="#e6b800"/>
+      <path d="M136 116 Q172 124 168 148 Q148 140 136 128Z" fill="#ffd700"/>
+      <ellipse cx="100" cy="108" rx="28" ry="36" fill="#ffd700"/>
+      <path d="M84 92 Q100 84 116 92 L116 140 Q100 152 84 140Z" fill="#cc0000"/>
+      <line x1="100" y1="92" x2="100" y2="152" stroke="#ffd700" stroke-width="3"/>
+      <line x1="84" y1="116" x2="116" y2="116" stroke="#ffd700" stroke-width="3"/>
+      <rect x="84" y="92" width="16" height="24" fill="#cc0000"/>
+      <rect x="100" y="92" width="16" height="24" fill="#ffffff" opacity="0.7"/>
+      <rect x="84" y="116" width="16" height="24" fill="#cc0000"/>
+      <rect x="100" y="116" width="16" height="24" fill="#cc0000"/>
+      <rect x="88" y="128" width="8" height="6" fill="#ffd700"/>
+      <rect x="104" y="128" width="8" height="6" fill="#ffd700"/>
+      <circle cx="100" cy="64" r="20" fill="#ffd700"/>
+      <path d="M100 72 L108 80 L100 84 L92 80Z" fill="#cc8800"/>
+      <path d="M84 52 L88 40 L100 48 L112 40 L116 52Z" fill="#ffd700" stroke="#e6a800" stroke-width="1"/>
+      <path d="M88 140 L84 164 M100 144 L100 168 M112 140 L116 164" stroke="#ffd700" stroke-width="5" stroke-linecap="round"/>
+      <path d="M88 144 Q80 152 76 160 M88 144 Q84 156 80 164 M88 144 Q88 156 88 164" stroke="#cc8800" stroke-width="3" stroke-linecap="round"/>
+      <path d="M112 144 Q120 152 124 160 M112 144 Q116 156 120 164 M112 144 Q112 156 112 164" stroke="#cc8800" stroke-width="3" stroke-linecap="round"/>
+      <!-- Stars (5 sila) -->
+      <circle cx="100" cy="94" r="3" fill="#ffd700"/>
+      <circle cx="88" cy="100" r="2.5" fill="#ffd700"/>
+      <circle cx="112" cy="100" r="2.5" fill="#ffd700"/>
+      <circle cx="88" cy="112" r="2.5" fill="#ffd700"/>
+      <circle cx="112" cy="112" r="2.5" fill="#ffd700"/>
+    </svg>
+
+    <div class="watermark-badge">Siti Sundari</div>
+    <h2>CBT Pendidikan Pancasila</h2>
+    <p class="subtitle">Asesmen Sumatif Akhir Jenjang · Kelas 9 SMP · 20 Soal · 10 Menit</p>
+
+    <div class="info-box">
+      <h3>Petunjuk Pengerjaan</h3>
+      <div class="info-grid">
+        <div class="info-item"><span class="info-dot"></span>20 soal pilihan ganda</div>
+        <div class="info-item"><span class="info-dot"></span>Waktu 10 menit</div>
+        <div class="info-item"><span class="info-dot"></span>Pilih 1 jawaban terbaik</div>
+        <div class="info-item"><span class="info-dot"></span>Tidak boleh kembali setelah submit</div>
+        <div class="info-item"><span class="info-dot"></span>Setiap soal bernilai 5 poin</div>
+        <div class="info-item"><span class="info-dot"></span>Nilai maksimal 100</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Nama Lengkap</label>
+      <input type="text" id="input-nama" placeholder="Masukkan nama lengkap...">
+    </div>
+    <div class="form-group">
+      <label>Kelas</label>
+      <input type="text" id="input-kelas" placeholder="Contoh: 9A">
+    </div>
+
+    <button class="btn-primary" onclick="startExam()">Mulai Ujian →</button>
+    <div class="wm-footer">Siti Sundari</div>
+  </div>
+
+  <!-- EXAM SCREEN -->
+  <div id="exam-screen" class="hidden">
+    <div id="q-map-wrap" style="margin-bottom:1rem;">
+      <div style="font-size:0.75rem;color:var(--abu);text-align:center;margin-bottom:0.5rem;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;">Navigasi Soal</div>
+      <div id="q-map"></div>
+    </div>
+    <div id="q-container"></div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="result-screen" class="hidden">
+    <div id="result-content"></div>
+  </div>
+
+</div>
+
+<!-- BOTTOM NAV -->
+<div id="nav-bar" class="hidden">
+  <button class="btn-nav btn-prev" id="btn-prev" onclick="prevQ()">← Sebelumnya</button>
+  <div class="q-counter">Soal <span id="q-cur">1</span> / 20</div>
+  <button class="btn-nav btn-next" id="btn-next" onclick="nextQ()">Selanjutnya →</button>
+</div>
+
+<script>
+// ==================== DATA SOAL ====================
+const questions = [
+  {
+    no: 1,
+    type: "Pilihan Bergambar",
+    stimulus: {
+      type: "svg",
+      content: `<svg viewBox="0 0 340 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:160px;background:linear-gradient(135deg,#fff9e6,#fff3cd)">
+        <!-- Garuda Pancasila -->
+        <ellipse cx="170" cy="85" rx="24" ry="30" fill="#ffd700"/>
+        <path d="M146 80 Q115 60 112 85 Q128 88 146 82Z" fill="#ffd700"/>
+        <path d="M146 82 Q118 79 116 98 Q130 98 146 90Z" fill="#e6b800"/>
+        <path d="M146 90 Q120 94 122 110 Q134 106 146 98Z" fill="#ffd700"/>
+        <path d="M194 80 Q225 60 228 85 Q212 88 194 82Z" fill="#ffd700"/>
+        <path d="M194 82 Q222 79 224 98 Q210 98 194 90Z" fill="#e6b800"/>
+        <path d="M194 90 Q220 94 218 110 Q206 106 194 98Z" fill="#ffd700"/>
+        <ellipse cx="170" cy="87" rx="19" ry="25" fill="#ffd700"/>
+        <path d="M157 73 Q170 67 183 73 L183 107 Q170 115 157 107Z" fill="#cc0000"/>
+        <line x1="170" y1="73" x2="170" y2="115" stroke="#ffd700" stroke-width="2"/>
+        <line x1="157" y1="90" x2="183" y2="90" stroke="#ffd700" stroke-width="2"/>
+        <circle cx="170" cy="50" r="13" fill="#ffd700"/>
+        <path d="M170 56 L175 62 L170 65 L165 62Z" fill="#cc8800"/>
+        <path d="M163 40 L165 33 L170 37 L175 33 L177 40Z" fill="#ffd700"/>
+        <!-- Lima sila labels -->
+        <text x="60" y="30" font-family="serif" font-size="9" fill="#8b0000" font-weight="bold">PANCASILA</text>
+        <text x="52" y="42" font-family="sans-serif" font-size="7" fill="#555">1. Ketuhanan YME</text>
+        <text x="52" y="53" font-family="sans-serif" font-size="7" fill="#555">2. Kemanusiaan</text>
+        <text x="52" y="64" font-family="sans-serif" font-size="7" fill="#555">3. Persatuan</text>
+        <text x="52" y="75" font-family="sans-serif" font-size="7" fill="#555">4. Kerakyatan</text>
+        <text x="52" y="86" font-family="sans-serif" font-size="7" fill="#555">5. Keadilan Sosial</text>
+        <!-- Stars for 5 sila -->
+        <text x="162" y="77" font-size="8" fill="#ffd700">★</text>
+        <text x="159" y="84" font-size="7" fill="#ffd700">★ ★</text>
+        <text x="159" y="91" font-size="7" fill="#ffd700">★ ★</text>
+        <!-- Tail feathers -->
+        <path d="M163 107 L161 122 M170 109 L170 124 M177 107 L179 122" stroke="#ffd700" stroke-width="3" stroke-linecap="round"/>
+      </svg>`
+    },
+    text: "Sila pertama Pancasila berbunyi 'Ketuhanan Yang Maha Esa'. Nilai yang terkandung dalam sila pertama tersebut adalah...",
+    options: ["D) Mendorong kerjasama internasional untuk perdamaian","A) Menghargai tradisi lokal dalam kehidupan sehari-hari","C) Menjunjung tinggi hak asasi manusia di seluruh dunia","B) Percaya dan takwa kepada Tuhan Yang Maha Esa sesuai agama masing-masing"],
+    answer: 3
+  },
+  {
+    no: 2,
+    type: "Bacaan Teks",
+    stimulus: {
+      type: "text",
+      content: "Pada tanggal 1 Juni 1945, Ir. Soekarno menyampaikan pidato tentang dasar negara Indonesia dalam sidang BPUPKI."
+    },
+    text: "Berdasarkan teks tersebut, istilah 'Pancasila' pertama kali diusulkan oleh...",
+    options: ["C) Ir. Soekarno","B) Ki Hadjar Dewantara","A) Sutan Sjahrir","D) Soekarno-Hatta"],
+    answer: 0
+  },
+  {
+    no: 3,
+    type: "Pilihan Bergambar",
+    stimulus: {
+      type: "svg",
+      content: `<svg viewBox="0 0 340 150" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:150px;background:linear-gradient(135deg,#f0f8ff,#e8f4fd)">
+        <!-- Classroom background -->
+        <rect x="0" y="0" width="340" height="150" fill="#f0f8ff"/>
+        <rect x="20" y="100" width="300" height="40" fill="#8B4513" opacity="0.3" rx="4"/>
+        <!-- Three students bowing/praying -->
+        <!-- Student 1 -->
+        <circle cx="90" cy="55" r="16" fill="#FFD9B3"/>
+        <path d="M78 71 Q90 85 102 71 L105 110 L75 110Z" fill="#1a5276"/>
+        <path d="M80 68 L76 90 L72 110" stroke="#1a5276" stroke-width="8" stroke-linecap="round"/>
+        <path d="M100 68 L104 90 L108 110" stroke="#1a5276" stroke-width="8" stroke-linecap="round"/>
+        <!-- Hands clasped -->
+        <ellipse cx="90" cy="88" rx="10" ry="8" fill="#FFD9B3"/>
+        <!-- Head bowed -->
+        <path d="M74 52 Q90 38 106 52" fill="none" stroke="#333" stroke-width="2"/>
+        <!-- Student 2 -->
+        <circle cx="170" cy="55" r="16" fill="#FFD9B3"/>
+        <path d="M158 71 Q170 85 182 71 L185 110 L155 110Z" fill="#922b21"/>
+        <path d="M160 68 L156 90 L152 110" stroke="#922b21" stroke-width="8" stroke-linecap="round"/>
+        <path d="M180 68 L184 90 L188 110" stroke="#922b21" stroke-width="8" stroke-linecap="round"/>
+        <ellipse cx="170" cy="88" rx="10" ry="8" fill="#FFD9B3"/>
+        <path d="M154 52 Q170 38 186 52" fill="none" stroke="#333" stroke-width="2"/>
+        <!-- Student 3 -->
+        <circle cx="250" cy="55" r="16" fill="#F5CBA7"/>
+        <path d="M238 71 Q250 85 262 71 L265 110 L235 110Z" fill="#1a5276"/>
+        <path d="M240 68 L236 90 L232 110" stroke="#1a5276" stroke-width="8" stroke-linecap="round"/>
+        <path d="M260 68 L264 90 L268 110" stroke="#1a5276" stroke-width="8" stroke-linecap="round"/>
+        <ellipse cx="250" cy="88" rx="10" ry="8" fill="#F5CBA7"/>
+        <!-- Hijab on student 3 -->
+        <path d="M234 50 Q250 40 266 50 Q266 70 250 75 Q234 70 234 50Z" fill="#e74c3c" opacity="0.7"/>
+        <!-- Light rays -->
+        <circle cx="170" cy="15" r="8" fill="#ffd700" opacity="0.5"/>
+        <line x1="170" y1="5" x2="170" y2="0" stroke="#ffd700" stroke-width="2"/>
+        <line x1="180" y1="8" x2="185" y2="4" stroke="#ffd700" stroke-width="2"/>
+        <line x1="160" y1="8" x2="155" y2="4" stroke="#ffd700" stroke-width="2"/>
+        <text x="130" y="140" font-family="sans-serif" font-size="10" fill="#555">Siswa berdoa bersama sebelum pelajaran dimulai</text>
+      </svg>`
+    },
+    text: "Kegiatan berdoa bersama sebelum pelajaran dimulai mencerminkan pengamalan sila ke...",
+    options: ["D) Tujuh","A) Satu","B) Lima","C) Enam"],
+    answer: 1
+  },
+  {
+    no: 4,
+    type: "Bacaan Teks",
+    stimulus: {
+      type: "text",
+      content: "BPUPKI dibentuk pada tanggal 29 April 1945 oleh pemerintah Jepang untuk mempersiapkan kemerdekaan Indonesia."
+    },
+    text: "Sidang pertama BPUPKI membahas tentang...",
+    options: ["F) Sistem pemerintahan daerah","A) Rancangan Undang-Undang Dasar","G) Hubungan luar negeri Indonesia","E) Rancangan Anggaran Negara"],
+    answer: 1
+  },
+  {
+    no: 5,
+    type: "Pilihan Bergambar",
+    stimulus: {
+      type: "svg",
+      content: `<svg viewBox="0 0 340 150" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:150px;background:linear-gradient(135deg,#f5f5dc,#fffde7)">
+        <!-- Village hall background -->
+        <rect x="0" y="0" width="340" height="150" fill="#fffde7"/>
+        <!-- Table -->
+        <rect x="80" y="75" width="180" height="10" fill="#8B4513" rx="3"/>
+        <rect x="90" y="85" width="10" height="30" fill="#6D3A10"/>
+        <rect x="240" y="85" width="10" height="30" fill="#6D3A10"/>
+        <!-- People sitting around table -->
+        <!-- Person 1 left -->
+        <circle cx="65" cy="55" r="12" fill="#FFD9B3"/>
+        <rect x="53" y="67" width="24" height="22" fill="#2e86c1" rx="4"/>
+        <!-- Person 2 -->
+        <circle cx="120" cy="45" r="12" fill="#F5CBA7"/>
+        <rect x="108" y="57" width="24" height="22" fill="#922b21" rx="4"/>
+        <!-- Person 3 center (leader) -->
+        <circle cx="170" cy="40" r="14" fill="#FFD9B3"/>
+        <rect x="156" y="54" width="28" height="25" fill="#1a5276" rx="4"/>
+        <!-- Microphone/speaking symbol -->
+        <rect x="169" y="30" width="2" height="10" fill="#666"/>
+        <ellipse cx="170" cy="28" rx="4" ry="6" fill="#888"/>
+        <!-- Person 4 -->
+        <circle cx="220" cy="45" r="12" fill="#F0E68C"/>
+        <rect x="208" y="57" width="24" height="22" fill="#1b7a4a" rx="4"/>
+        <!-- Person 5 right -->
+        <circle cx="275" cy="55" r="12" fill="#FFD9B3"/>
+        <rect x="263" y="67" width="24" height="22" fill="#7d3c98" rx="4"/>
+        <!-- Speech bubbles -->
+        <ellipse cx="105" cy="35" rx="20" ry="10" fill="white" stroke="#ccc" stroke-width="1"/>
+        <text x="96" y="39" font-size="8" fill="#333">Setuju!</text>
+        <ellipse cx="235" cy="35" rx="22" ry="10" fill="white" stroke="#ccc" stroke-width="1"/>
+        <text x="225" y="39" font-size="8" fill="#333">Mufakat!</text>
+        <!-- Banner -->
+        <rect x="110" y="110" width="120" height="20" fill="#cc0000" rx="4"/>
+        <text x="130" y="124" font-family="sans-serif" font-size="8" fill="white" font-weight="bold">MUSYAWARAH DESA</text>
+      </svg>`
+    },
+    text: "Kegiatan musyawarah di balai desa merupakan cerminan nilai Pancasila, khususnya sila ke...",
+    options: ["C) Empat","A) Satu","D) Tiga","B) Lima"],
+    answer: 0
+  },
+  {
+    no: 6,
+    type: "Bacaan Teks",
+    stimulus: {
+      type: "text",
+      content: "Indonesia memiliki lebih dari 300 suku bangsa dan 700 bahasa daerah, namun tetap bersatu dalam satu bangsa."
+    },
+    text: "Semboyan yang mencerminkan kondisi tersebut adalah...",
+    options: ["Semboyan Persatuan","Bhinneka Tunggal Ika","Manifesto Kebangsaan","Deklarasi Kemerdekaan"],
+    answer: 1
+  },
+  {
+    no: 7,
+    type: "Pilihan Bergambar",
+    stimulus: {
+      type: "svg",
+      content: `<svg viewBox="0 0 340 150" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:150px;background:linear-gradient(135deg,#e8f8e8,#f0fff0)">
+        <!-- Park background -->
+        <rect x="0" y="0" width="340" height="150" fill="#e8f8e8"/>
+        <!-- Ground -->
+        <ellipse cx="170" cy="135" rx="150" ry="18" fill="#7dbb7d" opacity="0.4"/>
+        <!-- Sun -->
+        <circle cx="300" cy="25" r="18" fill="#ffd700" opacity="0.8"/>
+        <!-- Tree -->
+        <rect x="35" y="80" width="8" height="50" fill="#8B4513"/>
+        <ellipse cx="39" cy="68" rx="22" ry="18" fill="#228B22"/>
+        <!-- Kids from different ethnicities playing together -->
+        <!-- Kid 1 - Javanese (batik pattern) -->
+        <circle cx="100" cy="70" r="13" fill="#FFD9B3"/>
+        <rect x="87" y="83" width="26" height="25" fill="#1a5276" rx="3"/>
+        <path d="M87 83 L87 108 Q100 115 113 108 L113 83" fill="none" stroke="#ffd700" stroke-width="2"/>
+        <!-- Kid 2 - Sundanese (headband) -->
+        <circle cx="155" cy="60" r="13" fill="#F5CBA7"/>
+        <path d="M142 55 Q155 48 168 55" stroke="#cc0000" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <rect x="142" y="73" width="26" height="25" fill="#e74c3c" rx="3"/>
+        <!-- Kid 3 - Batak (ulos pattern) -->
+        <circle cx="210" cy="65" r="13" fill="#C8A882"/>
+        <rect x="197" y="78" width="26" height="25" fill="#8e24aa" rx="3"/>
+        <path d="M197 83 L223 83 M197 88 L223 88 M197 93 L223 93" stroke="#ffd700" stroke-width="1"/>
+        <!-- Kid 4 - Papua (curly hair) -->
+        <circle cx="265" cy="75" r="13" fill="#8B4513"/>
+        <path d="M252 66 Q265 58 278 66" stroke="#333" stroke-width="5" fill="none"/>
+        <rect x="252" y="88" width="26" height="25" fill="#1b7a4a" rx="3"/>
+        <!-- Connection/hands (playful lines) -->
+        <path d="M113 95 Q134 88 142 90" stroke="#ffd700" stroke-width="2" stroke-dasharray="4,2"/>
+        <path d="M168 88 Q189 80 197 82" stroke="#ffd700" stroke-width="2" stroke-dasharray="4,2"/>
+        <path d="M223 90 Q244 88 252 92" stroke="#ffd700" stroke-width="2" stroke-dasharray="4,2"/>
+        <!-- Ball -->
+        <circle cx="170" cy="120" r="10" fill="#cc0000"/>
+        <path d="M162 116 Q170 112 178 116 Q178 124 170 128 Q162 124 162 116Z" fill="none" stroke="white" stroke-width="1"/>
+        <!-- Stars/joy -->
+        <text x="128" y="48" font-size="10" fill="#ffd700">★</text>
+        <text x="185" y="42" font-size="10" fill="#ffd700">★</text>
+        <text x="238" y="52" font-size="10" fill="#ffd700">★</text>
+        <text x="60" y="140" font-family="sans-serif" font-size="9" fill="#555">Anak-anak dari berbagai suku bermain bersama</text>
+      </svg>`
+    },
+    text: "Perilaku yang ditunjukkan pada gambar (anak-anak dari berbagai suku bermain bersama) mencerminkan nilai Pancasila sila ke...",
+    options: ["A) Satu","D) Tiga","B) Empat","C) Lima"],
+    answer: 1
+  },
+  {
+    no: 8,
+    type: "Bacaan Teks",
+    stimulus: {
+      type: "text",
+      content: "Piagam Jakarta ditandatangani pada tanggal 22 Juni 1945 oleh Panitia Sembilan sebagai rancangan pembukaan UUD."
+    },
+    text: "Kalimat yang kemudian diubah dalam Piagam Jakarta adalah...",
+    options: ["A) Ketuhanan dengan kewajiban menjalankan syariat Islam bagi pemeluk-pemeluknya","C) Persatuan yang tidak berdasarkan keadilan","B) Ketuhanan yang tidak terikat pada syariat","A) Kemanusiaan yang seimbang dan beradab"],
+    answer: 0
+  },
+  {
+    no: 9,
+    type: "Pilihan Bergambar",
+    stimulus: {
+      type: "svg",
+      content: `<svg viewBox="0 0 340 150" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:150px;background:linear-gradient(135deg,#e8f5e9,#f1f8e9)">
+        <!-- School yard -->
+        <rect x="0" y="0" width="340" height="150" fill="#e8f5e9"/>
+        <!-- School building suggestion -->
+        <rect x="220" y="20" width="100" height="70" fill="#fff9e6" stroke="#ddd" stroke-width="1" rx="4"/>
+        <rect x="250" y="20" width="40" height="20" fill="#cc0000" opacity="0.7"/>
+        <text x="227" y="55" font-size="8" fill="#555">SEKOLAH</text>
+        <!-- Brooms and cleaning tools -->
+        <!-- Student 1 sweeping -->
+        <circle cx="65" cy="60" r="12" fill="#FFD9B3"/>
+        <rect x="53" y="72" width="24" height="22" fill="#1a5276" rx="3"/>
+        <!-- Broom -->
+        <line x1="75" y1="72" x2="95" y2="105" stroke="#8B4513" stroke-width="3"/>
+        <path d="M87 101 L99 108 L93 113 L81 107Z" fill="#cc8800"/>
+        <!-- Student 2 picking trash -->
+        <circle cx="150" cy="58" r="12" fill="#F5CBA7"/>
+        <rect x="138" y="70" width="24" height="22" fill="#922b21" rx="3"/>
+        <!-- Bag -->
+        <path d="M155 70 L158 90 Q158 95 153 95 L148 95 Q143 95 143 90 L146 70" fill="#fff" stroke="#333" stroke-width="1.5"/>
+        <ellipse cx="150" cy="100" r="12" fill="#e8e8e8" stroke="#999" stroke-width="1"/>
+        <!-- Student 3 watering plant -->
+        <circle cx="220" cy="62" r="12" fill="#FFD9B3"/>
+        <rect x="208" y="74" width="24" height="22" fill="#1b7a4a" rx="3"/>
+        <!-- Watering can -->
+        <rect x="228" y="74" width="16" height="12" fill="#3498db" rx="2"/>
+        <path d="M244 78 L256 72 L258 76 L246 82Z" fill="#3498db"/>
+        <!-- Water drops -->
+        <ellipse cx="258" cy="84" rx="2" ry="3" fill="#3498db" opacity="0.7"/>
+        <ellipse cx="262" cy="88" rx="2" ry="3" fill="#3498db" opacity="0.7"/>
+        <!-- Plant -->
+        <rect x="272" y="95" width="6" height="20" fill="#8B4513"/>
+        <ellipse cx="275" cy="90" rx="12" ry="8" fill="#228B22"/>
+        <!-- Student 4 with trash bag -->
+        <circle cx="295" cy="75" r="12" fill="#C8A882"/>
+        <rect x="283" y="87" width="24" height="22" fill="#7d3c98" rx="3"/>
+        <rect x="295" y="87" width="12" height="18" fill="#e8e8e8" stroke="#999" stroke-width="1" rx="2"/>
+        <!-- Banner gotong royong -->
+        <rect x="60" y="120" width="180" height="18" fill="#cc0000" rx="6"/>
+        <text x="90" y="132" font-family="sans-serif" font-size="8.5" fill="white" font-weight="bold">GOTONG ROYONG SEKOLAH</text>
+      </svg>`
+    },
+    text: "Kegiatan gotong royong membersihkan lingkungan sekolah merupakan implementasi Pancasila yang mencerminkan nilai...",
+    options: ["C) Persatuan","B) Toleransi","D) Kemandirian","A) Kebebasan"],
+    answer: 0
+  },
+  {
+    no: 10,
+    type: "Bacaan Teks",
+    stimulus: {
+      type: "text",
+      content: "Sila kelima Pancasila berbunyi: 'Keadilan Sosial bagi Seluruh Rakyat Indonesia.'"
+    },
+    text: "Contoh perilaku yang mencerminkan sila kelima di lingkungan sekolah adalah...",
+    options: ["C) Tidak membeda-bedakan teman dalam bergaul","D) Menjaga kebersihan kelas","B) Membantu teman yang kesulitan","A) Menghargai perbedaan pendapat"],
+    answer: 0
+  },
+  {
+    no: 11,
+    type: "Pilihan Bergambar",
+    stimulus: {
+      type: "svg",
+      content: `<svg viewBox="0 0 340 150" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:150px;background:linear-gradient(135deg,#fdf5e6,#fffaf0)">
+        <!-- Traditional costumes from different regions -->
+        <rect x="0" y="0" width="340" height="150" fill="#fdf5e6"/>
+        <!-- Person 1 - Jawa (kebaya) -->
+        <circle cx="42" cy="45" r="13" fill="#FFD9B3"/>
+        <path d="M29 58 Q42 75 55 58 L58 115 L26 115Z" fill="#e91e8c" opacity="0.85"/>
+        <path d="M29 58 L26 115" stroke="#ffd700" stroke-width="2"/>
+        <!-- Batik pattern suggestion -->
+        <path d="M32 70 Q42 65 52 70 Q52 80 42 85 Q32 80 32 70Z" fill="none" stroke="#ffd700" stroke-width="1" stroke-dasharray="2,2"/>
+        <text x="28" y="130" font-family="sans-serif" font-size="7" fill="#888">Jawa</text>
+        <!-- Person 2 - Minang (baju kurung) -->
+        <circle cx="100" cy="45" r="13" fill="#F5CBA7"/>
+        <!-- Headgear (suntiang) -->
+        <path d="M87 35 Q100 25 113 35" stroke="#ffd700" stroke-width="4" fill="none"/>
+        <path d="M89 58 Q100 75 111 58 L114 115 L86 115Z" fill="#e74c3c" opacity="0.85"/>
+        <path d="M89 65 L111 65 M89 75 L111 75" stroke="#ffd700" stroke-width="1.5"/>
+        <text x="87" y="130" font-family="sans-serif" font-size="7" fill="#888">Minang</text>
+        <!-- Person 3 - Batak (ulos/toga) -->
+        <circle cx="160" cy="45" r="13" fill="#C8A882"/>
+        <path d="M147 58 Q160 75 173 58 L176 115 L144 115Z" fill="#1a237e" opacity="0.85"/>
+        <path d="M145 62 L175 62 M145 68 L175 68 M145 74 L175 74" stroke="#cc0000" stroke-width="1.5"/>
+        <path d="M145 74 L175 74 M145 80 L175 80 M145 86 L175 86" stroke="#ffd700" stroke-width="1.5"/>
+        <text x="148" y="130" font-family="sans-serif" font-size="7" fill="#888">Batak</text>
+        <!-- Person 4 - Bali (kebaya bali) -->
+        <circle cx="222" cy="45" r="13" fill="#FFD9B3"/>
+        <!-- Udeng (headdress) -->
+        <path d="M215 35 L222 28 L229 35" fill="#ffd700"/>
+        <path d="M209 58 Q222 75 235 58 L238 115 L206 115Z" fill="#f57f17" opacity="0.85"/>
+        <path d="M210 65 Q222 60 234 65" stroke="#ffd700" stroke-width="2"/>
+        <text x="210" y="130" font-family="sans-serif" font-size="7" fill="#888">Bali</text>
+        <!-- Person 5 - Papua (koteka/noken) -->
+        <circle cx="285" cy="45" r="13" fill="#8B4513"/>
+        <!-- Headdress feathers -->
+        <path d="M278 32 L278 20 M285 30 L285 18 M292 32 L292 20" stroke="#cc0000" stroke-width="3" stroke-linecap="round"/>
+        <path d="M272 58 Q285 75 298 58 L301 115 L269 115Z" fill="#6d4c41" opacity="0.85"/>
+        <path d="M273 70 L297 70 M273 80 L297 80" stroke="#ffd700" stroke-width="1.5"/>
+        <text x="273" y="130" font-family="sans-serif" font-size="7" fill="#888">Papua</text>
+        <!-- Unity symbol -->
+        <path d="M55 90 Q100 100 160 90 Q222 80 285 90" stroke="#cc0000" stroke-width="1.5" stroke-dasharray="5,3" fill="none"/>
+        <text x="100" y="143" font-family="sans-serif" font-size="8" fill="#555">Pakaian Adat Berbagai Daerah Indonesia</text>
+      </svg>`
+    },
+    text: "Keberagaman budaya Indonesia yang ditunjukkan pada gambar tersebut harus disikapi dengan...",
+    options: ["B) Mempelajari budaya asing tanpa batas","D) Menyebarkan budaya sendiri secara paksa","C) Menghargai dan melestarikan semua budaya daerah","A) Mengabaikan budaya lain yang ada"],
+    answer: 2
+  },
+  {
+    no: 12,
+    type: "Bacaan Teks",
+    stimulus: {
+      type: "text",
+      content: "Pada tanggal 18 Agustus 1945, PPKI mengesahkan UUD 1945 dan Pancasila sebagai dasar negara Indonesia."
+    },
+    text: "Lembaga yang mengesahkan Pancasila sebagai dasar negara adalah...",
+    options: ["A) MPR","B) PPKI","C) BPK","D) PPKI"],
+    answer: 1
+  },
+  {
+    no: 13,
+    type: "Pilihan Bergambar",
+    stimulus: {
+      type: "svg",
+      content: `<svg viewBox="0 0 340 150" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:150px;background:linear-gradient(135deg,#e3f2fd,#e8eaf6)">
+        <!-- Library/study background -->
+        <rect x="0" y="0" width="340" height="150" fill="#e3f2fd"/>
+        <!-- Table -->
+        <rect x="80" y="90" width="200" height="10" fill="#8B4513" rx="2"/>
+        <rect x="90" y="100" width="8" height="35" fill="#6D3A10"/>
+        <rect x="265" y="100" width="8" height="35" fill="#6D3A10"/>
+        <!-- Books on table -->
+        <rect x="95" y="72" width="15" height="20" fill="#cc0000" rx="1"/>
+        <rect x="112" y="68" width="15" height="24" fill="#1a5276" rx="1"/>
+        <rect x="129" y="74" width="15" height="18" fill="#1b7a4a" rx="1"/>
+        <!-- Student being helped (left, confused expression) -->
+        <circle cx="140" cy="50" r="14" fill="#F5CBA7"/>
+        <rect x="126" y="64" width="28" height="28" fill="#922b21" rx="4"/>
+        <!-- Confused mark -->
+        <text x="148" y="40" font-size="14" fill="#cc0000">?</text>
+        <!-- Open book in front of confused student -->
+        <rect x="120" y="72" width="30" height="20" fill="#fff" stroke="#999" stroke-width="1" rx="2"/>
+        <line x1="135" y1="72" x2="135" y2="92" stroke="#999" stroke-width="0.5"/>
+        <!-- Helping student (right) -->
+        <circle cx="215" cy="48" r="14" fill="#FFD9B3"/>
+        <rect x="201" y="62" width="28" height="28" fill="#1a5276" rx="4"/>
+        <!-- Pointing/explaining gesture -->
+        <path d="M201 66 L185 78" stroke="#FFD9B3" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="180" cy="82" r="5" fill="#FFD9B3"/>
+        <!-- Pencil in hand -->
+        <path d="M229 62 L245 75" stroke="#ffd700" stroke-width="3" stroke-linecap="round"/>
+        <!-- Arrow from helping student to confused -->
+        <path d="M200 68 Q170 60 155 65" stroke="#1b7a4a" stroke-width="2" stroke-dasharray="4,2" marker-end="url(#arr)" fill="none"/>
+        <!-- Light bulb over confused student's head -->
+        <circle cx="140" cy="25" r="8" fill="#ffd700" opacity="0.6"/>
+        <path d="M137 32 L143 32 L142 36 L138 36Z" fill="#ffd700" opacity="0.8"/>
+        <!-- Heart symbol (caring) -->
+        <path d="M178 42 Q180 38 183 42 Q186 38 188 42 Q188 48 183 52 Q178 48 178 42Z" fill="#e74c3c" opacity="0.8"/>
+        <text x="75" y="140" font-family="sans-serif" font-size="9" fill="#555">Siswa membantu teman yang kesulitan belajar</text>
+      </svg>`
+    },
+    text: "Perilaku siswa membantu teman yang kesulitan belajar mencerminkan nilai Pancasila sila ke...",
+    options: ["B) Dua","D) Lima","C) Empat","A) Satu"],
+    answer: 0
+  },
+  {
+    no: 14,
+    type: "Bacaan Teks",
+    stimulus: {
+      type: "text",
+      content: "Pancasila berfungsi sebagai pandangan hidup bangsa Indonesia dalam menjalani kehidupan sehari-hari."
+    },
+    text: "Fungsi Pancasila sebagai pandangan hidup bangsa berarti...",
+    options: ["Pancasila hanya untuk kalangan tertentu","Pancasila hanya sebagai simbol negara","B) Pancasila menjadi pedoman dalam bersikap dan bertingkah laku","Pancasila tidak berpengaruh pada kehidupan sehari-hari"],
+    answer: 2
+  },
+  {
+    no: 15,
+    type: "Pilihan Bergambar",
+    stimulus: {
+      type: "svg",
+      content: `<svg viewBox="0 0 340 150" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:150px;background:linear-gradient(135deg,#fff8e1,#fce4ec)">
+        <!-- Stage background -->
+        <rect x="0" y="0" width="340" height="150" fill="#fff8e1"/>
+        <rect x="20" y="110" width="300" height="18" fill="#8B4513" opacity="0.4" rx="3"/>
+        <!-- Spotlight effects -->
+        <path d="M60 0 L30 110 L90 110Z" fill="#ffd700" opacity="0.1"/>
+        <path d="M170 0 L140 110 L200 110Z" fill="#ffd700" opacity="0.1"/>
+        <path d="M280 0 L250 110 L310 110Z" fill="#ffd700" opacity="0.1"/>
+        <!-- Dancer 1 - Tari Saman (Aceh) -->
+        <circle cx="55" cy="48" r="11" fill="#F5CBA7"/>
+        <path d="M44 59 Q55 72 66 59 L68 108 L42 108Z" fill="#1a237e" rx="2"/>
+        <path d="M44 64 L66 64 M44 70 L66 70" stroke="#ffd700" stroke-width="1.5"/>
+        <!-- Arms spread (saman dance) -->
+        <path d="M44 64 L25 55 M66 64 L85 55" stroke="#F5CBA7" stroke-width="6" stroke-linecap="round"/>
+        <text x="40" y="125" font-family="sans-serif" font-size="7" fill="#555">Saman (Aceh)</text>
+        <!-- Dancer 2 - Tari Pendet (Bali) -->
+        <circle cx="170" cy="43" r="11" fill="#FFD9B3"/>
+        <!-- Flower crown -->
+        <path d="M161 36 Q170 28 179 36" stroke="#e91e8c" stroke-width="3" fill="none"/>
+        <circle cx="165" cy="34" r="3" fill="#ffd700"/>
+        <circle cx="175" cy="34" r="3" fill="#e91e8c"/>
+        <path d="M159 54 Q170 68 181 54 L183 108 L157 108Z" fill="#e74c3c" opacity="0.85"/>
+        <!-- Holding flowers -->
+        <path d="M159 58 L143 50 M181 58 L197 50" stroke="#F5CBA7" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="140" cy="48" r="5" fill="#e91e8c"/>
+        <circle cx="200" cy="48" r="5" fill="#e91e8c"/>
+        <text x="152" y="125" font-family="sans-serif" font-size="7" fill="#555">Pendet (Bali)</text>
+        <!-- Dancer 3 - Tari Tor-tor (Batak) -->
+        <circle cx="285" cy="48" r="11" fill="#C8A882"/>
+        <path d="M274 59 Q285 72 296 59 L298 108 L272 108Z" fill="#4a148c" opacity="0.85"/>
+        <path d="M274 64 L296 64 M274 70 L296 70 M274 76 L296 76" stroke="#ffd700" stroke-width="1.5"/>
+        <!-- Arms up -->
+        <path d="M274 64 L260 48 M296 64 L310 48" stroke="#C8A882" stroke-width="6" stroke-linecap="round"/>
+        <text x="268" y="125" font-family="sans-serif" font-size="7" fill="#555">Tor-tor (Batak)</text>
+        <!-- Musical notes -->
+        <text x="100" y="35" font-size="14" fill="#cc0000" opacity="0.5">♪</text>
+        <text x="220" y="30" font-size="14" fill="#1a5276" opacity="0.5">♫</text>
+        <text x="130" y="140" font-family="sans-serif" font-size="8" fill="#888">Tarian Tradisional Berbagai Daerah</text>
+      </svg>`
+    },
+    text: "Hubungan antara kebudayaan daerah dengan Pancasila adalah...",
+    options: ["B) Kebudayaan daerah merupakan bagian dari nilai-nilai Pancasila","D) Kebudayaan daerah hanya ada di luar Pancasila","A) Kebudayaan daerah selalu sejalan dengan Pancasila","C) Pancasila mendukung penghapusan kebudayaan daerah"],
+    answer: 0
+  },
+  {
+    no: 16,
+    type: "Bacaan Teks",
+    stimulus: {
+      type: "text",
+      content: "Mohammad Yamin mengusulkan lima dasar negara pada tanggal 29 Mei 1945 dalam sidang BPUPKI."
+    },
+    text: "Salah satu usulan dasar negara dari Mohammad Yamin adalah...",
+    options: ["B) Peri Kebangsaan","C) Kebebasan Beragama","A) Kedaulatan Rakyat","D) Persatuan Bangsa"],
+    answer: 0
+  },
+  {
+    no: 17,
+    type: "Pilihan Bergambar",
+    stimulus: {
+      type: "svg",
+      content: `<svg viewBox="0 0 340 150" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:150px;background:linear-gradient(135deg,#e8eaf6,#e3f2fd)">
+        <!-- School hall background -->
+        <rect x="0" y="0" width="340" height="150" fill="#e8eaf6"/>
+        <!-- Podium/stage -->
+        <rect x="130" y="85" width="80" height="50" fill="#8B4513" opacity="0.5" rx="4"/>
+        <rect x="120" y="80" width="100" height="10" fill="#6D3A10" opacity="0.6" rx="2"/>
+        <!-- Candidate at podium -->
+        <circle cx="170" cy="55" r="14" fill="#FFD9B3"/>
+        <rect x="156" y="69" width="28" height="25" fill="#1a237e" rx="4"/>
+        <!-- Microphone -->
+        <rect x="169" y="46" width="2" height="12" fill="#666"/>
+        <ellipse cx="170" cy="44" rx="4" ry="5" fill="#888"/>
+        <!-- Voting boxes/ballot -->
+        <!-- Box 1 -->
+        <rect x="25" y="70" width="80" height="50" fill="white" stroke="#1a5276" stroke-width="2" rx="6"/>
+        <text x="35" y="90" font-family="sans-serif" font-size="8" fill="#1a5276" font-weight="bold">Kandidat A</text>
+        <circle cx="40" cy="105" r="8" fill="#cc0000"/>
+        <text x="36" y="109" font-size="9" fill="white" font-weight="bold">✓</text>
+        <!-- Voting progress bar -->
+        <rect x="55" y="101" width="40" height="8" fill="#ddd" rx="4"/>
+        <rect x="55" y="101" width="28" height="8" fill="#cc0000" rx="4"/>
+        <text x="97" y="109" font-size="7" fill="#666">70%</text>
+        <!-- Box 2 -->
+        <rect x="235" y="70" width="80" height="50" fill="white" stroke="#1b7a4a" stroke-width="2" rx="6"/>
+        <text x="245" y="90" font-family="sans-serif" font-size="8" fill="#1b7a4a" font-weight="bold">Kandidat B</text>
+        <circle cx="250" cy="105" r="8" fill="#1b7a4a"/>
+        <text x="246" y="109" font-size="9" fill="white" font-weight="bold">✓</text>
+        <!-- Voting progress bar -->
+        <rect x="265" y="101" width="40" height="8" fill="#ddd" rx="4"/>
+        <rect x="265" y="101" width="12" height="8" fill="#1b7a4a" rx="4"/>
+        <text x="307" y="109" font-size="7" fill="#666">30%</text>
+        <!-- Audience -->
+        <circle cx="50" cy="40" r="8" fill="#FFD9B3"/>
+        <rect x="42" y="48" width="16" height="15" fill="#922b21" rx="2"/>
+        <circle cx="80" cy="38" r="8" fill="#F5CBA7"/>
+        <rect x="72" y="46" width="16" height="15" fill="#1a5276" rx="2"/>
+        <circle cx="260" cy="40" r="8" fill="#C8A882"/>
+        <rect x="252" y="48" width="16" height="15" fill="#1b7a4a" rx="2"/>
+        <circle cx="290" cy="38" r="8" fill="#FFD9B3"/>
+        <rect x="282" y="46" width="16" height="15" fill="#7d3c98" rx="2"/>
+        <!-- Banner -->
+        <rect x="80" y="18" width="180" height="22" fill="#cc0000" rx="5"/>
+        <text x="100" y="32" font-family="sans-serif" font-size="9" fill="white" font-weight="bold">PEMILIHAN KETUA OSIS</text>
+        <text x="90" y="140" font-family="sans-serif" font-size="8" fill="#555">Pemilihan melalui pemungutan suara demokratis</text>
+      </svg>`
+    },
+    text: "Kegiatan pemilihan ketua OSIS melalui pemungutan suara mencerminkan nilai Pancasila sila ke...",
+    options: ["B) Lima","C) Empat","A) Satu","D) Tiga"],
+    answer: 1
+  },
+  {
+    no: 18,
+    type: "Bacaan Teks",
+    stimulus: {
+      type: "text",
+      content: "Nilai-nilai Pancasila bersumber dari budaya dan kepribadian bangsa Indonesia yang telah ada sejak zaman dahulu."
+    },
+    text: "Hal ini menunjukkan bahwa Pancasila bersifat...",
+    options: ["A) Hanya berlaku di Indonesia saja","C) Terinspirasi oleh ideologi luar negeri","B) Khas dan berakar dari budaya bangsa Indonesia","D) Tidak relevan dengan nilai-nilai budaya"],
+    answer: 2
+  },
+  {
+    no: 19,
+    type: "Pilihan Bergambar",
+    stimulus: {
+      type: "svg",
+      content: `<svg viewBox="0 0 340 150" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-height:150px;background:linear-gradient(135deg,#e8f5e9,#fff9c4)">
+        <!-- Open field/schoolyard -->
+        <rect x="0" y="0" width="340" height="150" fill="#e8f5e9"/>
+        <!-- Sky -->
+        <rect x="0" y="0" width="340" height="80" fill="#bbdefb" opacity="0.4"/>
+        <!-- Sun -->
+        <circle cx="290" cy="20" r="18" fill="#ffd700" opacity="0.9"/>
+        <!-- Flagpole -->
+        <rect x="168" y="10" width="4" height="100" fill="#888"/>
+        <!-- Indonesian flag -->
+        <rect x="172" y="10" width="60" height="20" fill="#cc0000"/>
+        <rect x="172" y="30" width="60" height="20" fill="white"/>
+        <!-- Flag animation suggestion -->
+        <path d="M172 10 Q200 15 232 10 Q200 20 172 20" fill="#cc0000" opacity="0.3"/>
+        <!-- Students in formation -->
+        <!-- Row 1 (front) -->
+        <g transform="translate(30, 80)">
+          <circle cx="0" cy="0" r="9" fill="#FFD9B3"/>
+          <rect x="-9" y="9" width="18" height="20" fill="#1a5276" rx="2"/>
+        </g>
+        <g transform="translate(60, 80)">
+          <circle cx="0" cy="0" r="9" fill="#F5CBA7"/>
+          <rect x="-9" y="9" width="18" height="20" fill="#1a5276" rx="2"/>
+        </g>
+        <g transform="translate(90, 80)">
+          <circle cx="0" cy="0" r="9" fill="#C8A882"/>
+          <rect x="-9" y="9" width="18" height="20" fill="#1a5276" rx="2"/>
+        </g>
+        <g transform="translate(120, 80)">
+          <circle cx="0" cy="0" r="9" fill="#FFD9B3"/>
+          <rect x="-9" y="9" width="18" height="20" fill="#1a5276" rx="2"/>
+        </g>
+        <!-- Row 2 -->
+        <g transform="translate(220, 78)">
+          <circle cx="0" cy="0" r="9" fill="#F5CBA7"/>
+          <rect x="-9" y="9" width="18" height="20" fill="#922b21" rx="2"/>
+        </g>
+        <g transform="translate(250, 78)">
+          <circle cx="0" cy="0" r="9" fill="#8B4513"/>
+          <rect x="-9" y="9" width="18" height="20" fill="#922b21" rx="2"/>
+        </g>
+        <g transform="translate(280, 78)">
+          <circle cx="0" cy="0" r="9" fill="#FFD9B3"/>
+          <rect x="-9" y="9" width="18" height="20" fill="#922b21" rx="2"/>
+        </g>
+        <g transform="translate(310, 78)">
+          <circle cx="0" cy="0" r="9" fill="#F5CBA7"/>
+          <rect x="-9" y="9" width="18" height="20" fill="#922b21" rx="2"/>
+        </g>
+        <!-- Petugas bendera (flag bearers) -->
+        <circle cx="148" cy="72" r="10" fill="#FFD9B3"/>
+        <rect x="138" y="82" width="20" height="22" fill="#fff" stroke="#cc0000" stroke-width="1.5" rx="2"/>
+        <!-- Ground line -->
+        <line x1="0" y1="115" x2="340" y2="115" stroke="#7dbb7d" stroke-width="2" opacity="0.5"/>
+        <!-- Caption -->
+        <text x="55" y="140" font-family="sans-serif" font-size="9" fill="#555">Upacara Bendera Hari Senin di Sekolah</text>
+      </svg>`
+    },
+    text: "Pelaksanaan upacara bendera di sekolah merupakan wujud implementasi Pancasila yang mencerminkan nilai...",
+    options: ["B) Persatuan dan cinta tanah air","D) Kesetaraan dan toleransi","C) Kemandirian dan inovasi","A) Kebebasan dan tanggung jawab"],
+    answer: 0
+  },
+  {
+    no: 20,
+    type: "Bacaan Teks",
+    stimulus: {
+      type: "text",
+      content: "Pancasila sebagai dasar negara memiliki kedudukan yang sangat penting dalam sistem ketatanegaraan Indonesia."
+    },
+    text: "Kedudukan Pancasila sebagai dasar negara berarti...",
+    options: ["Pancasila tidak memiliki pengaruh hukum","Pancasila hanya untuk kalangan tertentu","A) Pancasila menjadi sumber dari segala sumber hukum di Indonesia","Pancasila hanya berlaku di wilayah tertentu"],
+    answer: 2
+  }
+];
+
+// ==================== STATE ====================
+let currentQ = 0;
+let answers = new Array(20).fill(null);
+let timerInterval = null;
+let secondsLeft = 600;
+let studentName = '';
+let studentClass = '';
+let examStarted = false;
+
+// ==================== FUNCTIONS ====================
+function startExam() {
+  const nama = document.getElementById('input-nama').value.trim();
+  const kelas = document.getElementById('input-kelas').value.trim();
+  if (!nama || !kelas) {
+    alert('Mohon isi Nama Lengkap dan Kelas terlebih dahulu!');
+    return;
+  }
+  studentName = nama;
+  studentClass = kelas;
+  examStarted = true;
+
+  document.getElementById('start-screen').classList.add('hidden');
+  document.getElementById('exam-screen').classList.remove('hidden');
+  document.getElementById('nav-bar').classList.remove('hidden');
+  document.getElementById('timer-wrap').classList.remove('hidden');
+  document.getElementById('progress-bar-wrap').classList.remove('hidden');
+
+  buildQMap();
+  showQuestion(0);
+  startTimer();
+}
+
+function startTimer() {
+  timerInterval = setInterval(() => {
+    secondsLeft--;
+    const m = Math.floor(secondsLeft / 60).toString().padStart(2, '0');
+    const s = (secondsLeft % 60).toString().padStart(2, '0');
+    document.getElementById('timer-display').textContent = m + ':' + s;
+    if (secondsLeft <= 60) {
+      document.getElementById('timer-display').style.color = '#ff6b6b';
+    }
+    if (secondsLeft <= 0) {
+      clearInterval(timerInterval);
+      submitExam();
+    }
+  }, 1000);
+}
+
+function buildQMap() {
+  const map = document.getElementById('q-map');
+  map.innerHTML = '';
+  for (let i = 0; i < 20; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'q-dot' + (i === currentQ ? ' current' : '');
+    dot.id = 'qdot-' + i;
+    dot.textContent = i + 1;
+    dot.onclick = () => goToQ(i);
+    map.appendChild(dot);
+  }
+}
+
+function updateQMap() {
+  for (let i = 0; i < 20; i++) {
+    const dot = document.getElementById('qdot-' + i);
+    if (!dot) continue;
+    dot.className = 'q-dot';
+    if (i === currentQ) dot.classList.add('current');
+    else if (answers[i] !== null) dot.classList.add('answered');
+  }
+}
+
+function showQuestion(idx) {
+  currentQ = idx;
+  const q = questions[idx];
+  const container = document.getElementById('q-container');
+
+  let stimulusHTML = '';
+  if (q.stimulus.type === 'text') {
+    stimulusHTML = `<div class="stimulus-box">📄 <strong>Teks:</strong> ${q.stimulus.content}</div>`;
+  } else if (q.stimulus.type === 'svg') {
+    stimulusHTML = `<div style="background:#f9f9f9;border-bottom:1px solid var(--border);">${q.stimulus.content}</div>`;
+  }
+
+  const optLabels = ['A', 'B', 'C', 'D'];
+  let optionsHTML = q.options.map((opt, i) => {
+    let cls = 'option-btn';
+    if (answers[idx] === i) cls += ' selected';
+    return `<button class="${cls}" onclick="selectOption(${idx}, ${i})">
+      <span class="option-label">${optLabels[i]}</span>${opt}
+    </button>`;
+  }).join('');
+
+  container.innerHTML = `
+    <div class="q-card fade-in">
+      <div class="q-header">
+        <div class="q-number-badge">${q.no}</div>
+        <div>
+          <div style="font-size:0.9rem;font-weight:600;">Soal Nomor ${q.no}</div>
+          <div class="q-type-tag">${q.type}</div>
+        </div>
+      </div>
+      ${stimulusHTML}
+      <div class="q-body">
+        <div class="q-text">${q.text}</div>
+        <div class="options-grid">${optionsHTML}</div>
+      </div>
+    </div>
+  `;
+
+  // Update nav
+  document.getElementById('q-cur').textContent = idx + 1;
+  document.getElementById('btn-prev').disabled = idx === 0;
+  document.getElementById('btn-prev').style.opacity = idx === 0 ? '0.4' : '1';
+
+  const btnNext = document.getElementById('btn-next');
+  if (idx === 19) {
+    btnNext.textContent = '✓ Selesai';
+    btnNext.className = 'btn-nav btn-submit';
+    btnNext.onclick = confirmSubmit;
+  } else {
+    btnNext.textContent = 'Selanjutnya →';
+    btnNext.className = 'btn-nav btn-next';
+    btnNext.onclick = nextQ;
+  }
+
+  // Update progress
+  const answered = answers.filter(a => a !== null).length;
+  document.getElementById('progress-bar').style.width = ((answered / 20) * 100) + '%';
+
+  updateQMap();
+}
+
+function selectOption(qIdx, optIdx) {
+  answers[qIdx] = optIdx;
+  showQuestion(qIdx);
+}
+
+function prevQ() {
+  if (currentQ > 0) showQuestion(currentQ - 1);
+}
+
+function nextQ() {
+  if (currentQ < 19) showQuestion(currentQ + 1);
+}
+
+function goToQ(idx) {
+  showQuestion(idx);
+}
+
+function confirmSubmit() {
+  const unanswered = answers.filter(a => a === null).length;
+  if (unanswered > 0) {
+    if (!confirm(`Masih ada ${unanswered} soal yang belum dijawab. Yakin ingin mengumpulkan?`)) return;
+  } else {
+    if (!confirm('Apakah Anda yakin ingin mengumpulkan jawaban?')) return;
+  }
+  submitExam();
+}
+
+function submitExam() {
+  clearInterval(timerInterval);
+
+  let correct = 0;
+  for (let i = 0; i < 20; i++) {
+    if (answers[i] === questions[i].answer) correct++;
+  }
+  const score = correct * 5;
+
+  let predikat, predikatClass, emoji;
+  if (score >= 90) { predikat = 'A – Sangat Baik 🏆'; predikatClass = 'predikat-A'; emoji = '🌟'; }
+  else if (score >= 75) { predikat = 'B – Baik 👍'; predikatClass = 'predikat-B'; emoji = '✅'; }
+  else if (score >= 60) { predikat = 'C – Cukup 📚'; predikatClass = 'predikat-C'; emoji = '📖'; }
+  else { predikat = 'D – Perlu Bimbingan 💪'; predikatClass = 'predikat-D'; emoji = '🔁'; }
+
+  const circumference = 2 * Math.PI * 60;
+  const dash = (score / 100) * circumference;
+
+  // Build review
+  let reviewHTML = '<div class="review-title">Pembahasan Jawaban</div>';
+  questions.forEach((q, i) => {
+    const userAns = answers[i];
+    const isCorrect = userAns === q.answer;
+    const optLabels = ['A', 'B', 'C', 'D'];
+    reviewHTML += `
+      <div class="review-item ${isCorrect ? 'correct-item' : 'wrong-item'}">
+        <div class="review-q">${isCorrect ? '✅' : '❌'} Soal ${i + 1}: ${q.text.substring(0, 60)}...</div>
+        ${userAns !== null ? `<div class="review-ans ${isCorrect ? 'correct' : 'wrong'}">Jawaban Anda: ${optLabels[userAns]}) ${q.options[userAns].substring(3)}</div>` : '<div class="review-ans wrong">Tidak dijawab</div>'}
+        ${!isCorrect ? `<div class="review-ans correct">Jawaban Benar: ${optLabels[q.answer]}) ${q.options[q.answer].substring(3)}</div>` : ''}
+      </div>
+    `;
+  });
+
+  document.getElementById('exam-screen').classList.add('hidden');
+  document.getElementById('nav-bar').classList.add('hidden');
+  document.getElementById('result-screen').classList.remove('hidden');
+
+  document.getElementById('result-content').innerHTML = `
+    <div class="fade-in">
+      <div style="font-size:2rem;margin-bottom:0.5rem;">${emoji}</div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--merah);margin-bottom:0.2rem;">Hasil Ujian</h2>
+      <p style="color:var(--abu);font-size:0.85rem;margin-bottom:1.5rem;">${studentName} · Kelas ${studentClass}</p>
+
+      <div class="score-ring">
+        <svg width="160" height="160" viewBox="0 0 160 160">
+          <circle cx="80" cy="80" r="60" fill="none" stroke="#f0f0f0" stroke-width="12"/>
+          <circle cx="80" cy="80" r="60" fill="none" stroke="#cc0000" stroke-width="12"
+            stroke-dasharray="${dash} ${circumference - dash}"
+            stroke-linecap="round"/>
+        </svg>
+        <div class="score-center">
+          <div class="score-num">${score}</div>
+          <div class="score-label">dari 100</div>
+        </div>
+      </div>
+
+      <div class="predikat-box ${predikatClass}">${predikat}</div>
+
+      <div class="result-grid">
+        <div class="result-stat green">
+          <div class="num">${correct}</div>
+          <div class="lbl">Benar</div>
+        </div>
+        <div class="result-stat red">
+          <div class="num">${20 - correct}</div>
+          <div class="lbl">Salah</div>
+        </div>
+        <div class="result-stat blue">
+          <div class="num">${answers.filter(a => a === null).length}</div>
+          <div class="lbl">Kosong</div>
+        </div>
+      </div>
+
+      ${reviewHTML}
+
+      <button class="btn-primary" style="margin-top:1.5rem;" onclick="location.reload()">🔄 Ulangi Ujian</button>
+      <div class="wm-footer">SITI SUNDARI</div>
+    </div>
+  `;
+}
+</script>
+</body>
+</html>
